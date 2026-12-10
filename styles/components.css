@@ -1,0 +1,275 @@
+/* ─────────────────────────────────────────────────────────────
+   Components: buttons, glass, review card, avatar, tag, stars
+   ───────────────────────────────────────────────────────────── */
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  height: 3rem;
+  padding: 0 1.5rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.95rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    transform var(--dur-base) var(--ease-reveal),
+    background-color var(--dur-fast) var(--ease-soft),
+    border-color var(--dur-fast) var(--ease-soft),
+    color var(--dur-fast) var(--ease-soft),
+    box-shadow var(--dur-base) var(--ease-reveal);
+}
+.btn svg {
+  width: 1.1em;
+  height: 1.1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(0.98); }
+
+.btn--accent { background: var(--accent); color: var(--ink); }
+.btn--accent:hover { box-shadow: 0 14px 40px -12px rgb(var(--accent-rgb) / 0.6); }
+
+.btn--ghost {
+  border: 1px solid var(--line-strong);
+  background: rgb(255 255 255 / 0.03);
+  color: var(--text);
+}
+.btn--ghost:hover { border-color: rgb(255 255 255 / 0.32); background: rgb(255 255 255 / 0.07); }
+
+.btn--sm { height: 2.5rem; padding: 0 1.1rem; font-size: 0.85rem; }
+.btn--lg { height: 3.75rem; padding: 0 2rem; font-size: 1.05rem; }
+
+.btn__arrow { display: inline-block; transition: transform var(--dur-base) var(--ease-reveal); }
+.btn:hover .btn__arrow { transform: translateX(4px); }
+
+/* ── Glass ──
+   A see-through gradient with a light edge. No live backdrop blur: the
+   background animates, so a blur would be redrawn every frame. */
+.glass {
+  position: relative;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  background: var(--glass-fill);
+  box-shadow: var(--glass-shadow);
+}
+
+/* Denser glass for cards that move in 3D. */
+.glass--lite { background: var(--glass-fill-solid); }
+
+/* Opaque glass, for cards that sit on top of other cards. */
+.glass--solid {
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgb(255 255 255 / 0.07), transparent 60%),
+    linear-gradient(150deg, #1d1d1b, #0d0d0d);
+}
+
+/* Soft spotlight that follows the pointer (set by spotlight.js). */
+.glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 0%),
+    rgb(var(--accent-rgb) / 0.09),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-soft);
+}
+.glass:hover::after { opacity: 1; }
+
+/* ── Review card ── */
+.review-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.6rem 1.6rem 1.35rem;
+  overflow: hidden;
+  contain: layout paint; /* keeps repaints inside the card */
+}
+
+.review-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.review-card__quote {
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--text-soft);
+}
+.review-card--long .review-card__quote { font-size: 0.95rem; }
+.review-card__quote.is-clamped p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--lines, 7);
+  overflow: hidden;
+}
+
+.review-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--line);
+}
+
+/* ── Person ── */
+.person {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 0;
+}
+.person__text { min-width: 0; }
+.person__name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--white);
+}
+.person__role {
+  overflow: hidden;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Place ── */
+.place {
+  display: grid;
+  flex-shrink: 0;
+  justify-items: end;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.place__city { color: var(--text-soft); }
+.place__country { color: var(--text-faint); }
+
+/* ── Avatar ── */
+.avatar {
+  --size: 48px;
+  position: relative;
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--tone);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14), 0 8px 24px -8px rgb(0 0 0 / 0.8);
+}
+.avatar--sm { --size: 40px; }
+.avatar--lg { --size: 112px; }
+
+.avatar img,
+.avatar__initials {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+}
+.avatar img { object-fit: cover; }
+.avatar__initials {
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: calc(var(--size) * 0.36);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--white);
+}
+
+.avatar--tone-0 { --tone: linear-gradient(140deg, #3d4f12, #141a06); }
+.avatar--tone-1 { --tone: linear-gradient(140deg, #5c4a17, #1b1506); }
+.avatar--tone-2 { --tone: linear-gradient(140deg, #14453f, #071715); }
+.avatar--tone-3 { --tone: linear-gradient(140deg, #33295e, #0f0c1d); }
+.avatar--tone-4 { --tone: linear-gradient(140deg, #4a4a46, #141413); }
+
+/* ── Tag ── */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 1.65rem;
+  padding: 0 0.75rem;
+  border: 1px solid;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.tag::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+.tag--website {
+  color: var(--accent);
+  border-color: rgb(var(--accent-rgb) / 0.32);
+  background: rgb(var(--accent-rgb) / 0.07);
+}
+.tag--app {
+  color: var(--white);
+  border-color: rgb(255 255 255 / 0.25);
+  background: rgb(255 255 255 / 0.06);
+}
+.tag--seo {
+  color: var(--gold-light);
+  border-color: rgb(var(--gold-rgb) / 0.38);
+  background: rgb(var(--gold-rgb) / 0.08);
+}
+
+/* ── Stars ── */
+.stars {
+  display: inline-flex;
+  gap: 2px;
+}
+.stars svg {
+  width: 14px;
+  height: 14px;
+  fill: rgb(255 255 255 / 0.16);
+}
+.stars svg.is-on { fill: var(--gold); }
+.stars--lg svg { width: 20px; height: 20px; }
+
+/* ── Empty state ── */
+.empty {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: center;
+  padding: 3rem 1.5rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-card);
+  color: var(--text-muted);
+  text-align: center;
+}
+.empty strong {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--white);
+}

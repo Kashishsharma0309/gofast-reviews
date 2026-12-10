@@ -1,0 +1,188 @@
+/* ─────────────────────────────────────────────────────────────
+   Layout: header, sections, footer
+   ───────────────────────────────────────────────────────────── */
+main,
+.site-footer {
+  position: relative;
+  z-index: var(--z-content);
+  /* Cards fly in from off-screen: clip sideways overflow (sticky still works). */
+  overflow-x: clip;
+}
+
+/* ── Header ── */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-header);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: var(--header-h);
+  padding: 0 var(--page-x);
+  border-bottom: 1px solid transparent;
+  transition:
+    background var(--dur-base) var(--ease-soft),
+    border-color var(--dur-base) var(--ease-soft);
+}
+
+/* Near-solid instead of a live blur: the background animates, so a blur
+   here would be recomputed every frame. */
+.site-header.is-scrolled {
+  background: rgb(6 6 6 / 0.9);
+  border-color: var(--line);
+}
+
+/* Header sizes match the gofastlabs.in header. */
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.site-header__actions .btn--sm {
+  height: 2.5rem;
+  padding: 0 1.25rem;
+  font-size: 0.875rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+/* The symbol is a wide (2:1) dark image; show it white on the black page. */
+.brand__mark { width: 52px; height: 26px; object-fit: contain; filter: brightness(0) invert(1); }
+.brand__mark:not([src]) { display: none; }
+.brand__dot { color: var(--accent); }
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgb(219 218 214);
+}
+.site-nav a {
+  position: relative;
+  transition: color var(--dur-fast) var(--ease-soft);
+}
+.site-nav a::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -6px;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--dur-base) var(--ease-reveal);
+}
+.site-nav a:hover { color: var(--white); }
+.site-nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+/* ── Sections ── */
+.section {
+  position: relative;
+  padding: var(--section-y) var(--page-x);
+}
+
+/* Heavy 3D sections are not drawn at all while far off-screen.
+   `auto` remembers each section's real height once it has been seen. */
+.stack-section,
+.wheel-section,
+.chats-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+.section__head {
+  display: grid;
+  justify-items: start;
+  gap: 1.1rem;
+  max-width: 54rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+.section__head--center {
+  justify-items: center;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.section__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 5.2vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.section__title em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.section__lead {
+  max-width: 36rem;
+  font-size: 1.05rem;
+  color: var(--text-muted);
+}
+
+/* ── Footer ── */
+.site-footer {
+  padding: clamp(3rem, 6vw, 5rem) var(--page-x) 2rem;
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.site-footer__word {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 12vw, 13rem);
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(255 255 255 / 0.14);
+  user-select: none;
+}
+.site-footer__word span { -webkit-text-stroke-color: rgb(var(--accent-rgb) / 0.5); }
+
+.site-footer__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: 2.5rem;
+}
+
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+.site-footer__links a { transition: color var(--dur-fast) var(--ease-soft); }
+.site-footer__links a:hover { color: var(--accent); }
+
+@media (max-width: 860px) {
+  .site-nav { display: none; }
+}
+@media (max-width: 600px) {
+  .site-header .site-header__share { display: none; }
+}
+@media (max-width: 420px) {
+  /* Brand, "Start Your Project" and the WhatsApp icon must fit in one row. */
+  .site-header { gap: 0.75rem; }
+  .site-header__actions { gap: 0.5rem; }
+  .site-header__actions .btn--sm { height: 2.5rem; padding: 0 0.8rem; font-size: 0.78rem; }
+  .brand { flex: none; font-size: 1rem; gap: 0.35rem; }
+  .brand__mark { width: 36px; height: 18px; }
+  .site-header__actions .btn__arrow { display: none; }
+}
+@media (max-width: 360px) {
+  .site-header .brand__word { display: none; } /* logo mark only */
+}

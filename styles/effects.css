@@ -1,0 +1,95 @@
+/* ─────────────────────────────────────────────────────────────
+   Page-wide effects: ambient colour, cursor glow,
+   gold scroll line
+   ───────────────────────────────────────────────────────────── */
+
+/* ── Ambient background: colours cross-fade very slowly ──
+   Kept cheap for the GPU: two half-size colour layers (scaled up 2×) take
+   turns fading, so the page tint drifts from lime/gold to teal/violet and
+   back. Only transform and opacity animate, so nothing is repainted. */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-ambient);
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--black);
+}
+
+.ambient__layer {
+  position: absolute;
+  top: 25%;
+  left: 25%;
+  width: 50%;
+  height: 50%;
+  will-change: transform, opacity;
+  animation:
+    ambient-fade 60s var(--ease-soft) infinite alternate,
+    ambient-drift 45s var(--ease-soft) infinite alternate;
+}
+
+.ambient__layer--warm {
+  background:
+    radial-gradient(60% 55% at 10% 5%, rgb(var(--accent-rgb) / 0.14), transparent 70%),
+    radial-gradient(50% 50% at 95% 95%, rgb(var(--gold-rgb) / 0.11), transparent 70%);
+}
+
+.ambient__layer--cool {
+  background:
+    radial-gradient(55% 55% at 95% 30%, rgb(20 140 126 / 0.16), transparent 70%),
+    radial-gradient(55% 50% at 30% 100%, rgb(88 70 190 / 0.14), transparent 70%);
+  animation-direction: alternate-reverse, alternate-reverse;
+}
+
+@keyframes ambient-fade {
+  from { opacity: 1; }
+  to { opacity: 0.1; }
+}
+
+@keyframes ambient-drift {
+  from { transform: scale(2) translate3d(-2%, -2%, 0); }
+  to { transform: scale(2.2) translate3d(3%, 2%, 0); }
+}
+
+/* ── Cursor glow (sits behind content, glows through glass) ── */
+.cursor-glow {
+  --size: 560px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-glow);
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    rgb(var(--accent-rgb) / 0.16),
+    rgb(var(--accent-rgb) / 0.06) 45%,
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.8s var(--ease-soft);
+  will-change: transform;
+}
+.cursor-glow.is-active { opacity: 1; }
+
+/* ── Thin gold line that grows with scroll ── */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-progress);
+  height: 2px;
+  pointer-events: none;
+}
+
+.scroll-progress__bar {
+  display: block;
+  height: 100%;
+  background: var(--gold-gradient);
+  box-shadow: 0 0 14px rgb(var(--gold-rgb) / 0.7);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  will-change: transform;
+}

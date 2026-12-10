@@ -1,0 +1,83 @@
+/* ── 3D Earth ── */
+.globe {
+  position: relative;
+  justify-self: center;
+  width: 100%;
+  max-width: 620px;
+  aspect-ratio: 1;
+  transition-delay: 0.15s;
+}
+
+/* Soft halo behind the planet */
+.globe::before {
+  content: '';
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(var(--accent-rgb) / 0.12), transparent 75%);
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+.globe__canvas {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.globe__canvas:active { cursor: grabbing; }
+.globe__canvas canvas { width: 100% !important; height: 100% !important; }
+
+.globe__labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.globe__label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.75rem 0.35rem 0.55rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: rgb(8 8 8 / 0.82);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.globe__label::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+.globe__label b { font-weight: 500; color: var(--accent); }
+
+.globe__hint {
+  position: absolute;
+  bottom: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0.7;
+}
+
+/* No WebGL: a calm CSS planet instead */
+.globe.is-fallback .globe__canvas {
+  inset: 12%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgb(var(--accent-rgb) / 0.25), transparent 45%),
+    radial-gradient(circle at 50% 50%, #151515, #050505 70%);
+  box-shadow: 0 0 80px rgb(var(--accent-rgb) / 0.15), inset 0 0 40px rgb(var(--accent-rgb) / 0.12);
+}
+.globe.is-fallback .globe__hint { display: none; }

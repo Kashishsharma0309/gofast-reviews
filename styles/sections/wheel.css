@@ -1,0 +1,63 @@
+/* ── Slow 3D wheel of reviews ── */
+.wheel-section { overflow: clip; }
+
+.wheel {
+  --card-w: 300px;
+  --card-h: 370px;
+  position: relative;
+  height: calc(var(--card-h) + 140px);
+  perspective: 1800px;
+  perspective-origin: 50% 35%;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.wheel.is-dragging { cursor: grabbing; }
+
+.wheel__ring {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  width: var(--card-w);
+  height: var(--card-h);
+  margin-left: calc(var(--card-w) / -2);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.wheel__card {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(var(--angle)) translateZ(var(--radius));
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.wheel__card .review-card {
+  height: 100%;
+  padding: 1.35rem 1.35rem 1.15rem;
+}
+.wheel__card .review-card__quote { font-size: 0.93rem; --lines: 8; }
+.wheel__card .person__role { white-space: normal; }
+
+.wheel__floor {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: min(1100px, 95vw);
+  height: 120px;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgb(var(--accent-rgb) / 0.14), transparent);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.wheel .empty {
+  position: absolute;
+  inset: 40px 0 auto;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+@media (max-width: 640px) {
+  .wheel { --card-w: 250px; --card-h: 380px; }
+}

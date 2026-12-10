@@ -1,0 +1,40 @@
+/* ── WhatsApp chat button in the header (dark circle, green logo) ── */
+.header-whatsapp {
+  --wa-green: #25d366;
+  --wa-size: 2.5rem; /* same height as the header buttons */
+
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--wa-size);
+  height: var(--wa-size);
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 50%;
+  background: transparent;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.header-whatsapp svg {
+  width: 19px;
+  height: 19px;
+  fill: var(--wa-green);
+}
+
+.header-whatsapp:hover {
+  transform: translateY(-2px);
+  border-color: rgb(37 211 102 / 0.55);
+  background: rgb(37 211 102 / 0.08);
+}
+
+.header-whatsapp:focus-visible {
+  outline: 2px solid var(--wa-green);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-whatsapp,
+  .header-whatsapp:hover { transition: none; transform: none; }
+}

@@ -1,0 +1,66 @@
+/* ── Moving line of client logos ── */
+.marquee {
+  display: grid;
+  gap: 1.75rem;
+  padding: 2.5rem 0;
+  border-block: 1px solid var(--line);
+}
+
+.marquee__label { justify-self: center; }
+
+.marquee__viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.marquee__shift { will-change: transform; }
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 70s linear infinite;
+  will-change: transform;
+}
+.marquee__viewport:hover .marquee__track { animation-play-state: paused; }
+
+.marquee__group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: clamp(3rem, 6vw, 5.5rem);
+  padding-right: clamp(3rem, 6vw, 5.5rem);
+}
+
+/* Text wordmarks: six styles so each client reads like its own logo */
+.client-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  font-size: 1.3rem;
+  white-space: nowrap;
+  color: rgb(255 255 255 / 0.42);
+  transition: color var(--dur-base) var(--ease-soft);
+}
+.client-logo:hover { color: var(--white); }
+.client-logo img {
+  width: auto;
+  height: 28px;
+  opacity: 0.6;
+  filter: grayscale(1) brightness(2.2);
+  transition: opacity var(--dur-base) var(--ease-soft);
+}
+.client-logo:hover img { opacity: 1; }
+.client-logo__glyph { font-size: 0.8em; }
+
+.client-logo--0 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.03em; }
+.client-logo--1 { font-family: var(--font-serif); font-size: 1.6rem; font-style: italic; }
+.client-logo--2 { font-family: var(--font-mono); font-size: 0.92rem; letter-spacing: 0.2em; text-transform: uppercase; }
+.client-logo--3 { font-family: var(--font-body); font-weight: 300; letter-spacing: 0.22em; text-transform: lowercase; }
+.client-logo--4 { font-family: var(--font-display); font-weight: 900; letter-spacing: -0.045em; text-transform: uppercase; }
+.client-logo--5 { font-family: var(--font-body); font-weight: 600; letter-spacing: -0.02em; }
+
+@keyframes marquee-scroll {
+  to { transform: translate3d(-50%, 0, 0); }
+}

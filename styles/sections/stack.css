@@ -1,0 +1,82 @@
+/* ── Card stack (click: top card flies away) ── */
+.stack-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.stack-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+}
+.stack-counter { font-variant-numeric: tabular-nums; }
+
+.stack {
+  position: relative;
+  justify-self: center;
+  width: 100%;
+  max-width: 540px;
+  height: 440px;
+  margin-top: 40px;
+  perspective: 1400px;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.stack:focus-visible { outline: 2px solid var(--accent); outline-offset: 12px; border-radius: var(--radius-card); }
+
+.stack__card {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  transform:
+    translate3d(0, calc(var(--i) * -18px), calc(var(--i) * -70px))
+    rotate(var(--tilt, 0deg));
+  transition:
+    transform 0.95s var(--ease-reveal),
+    opacity 0.7s var(--ease-soft),
+    filter 0.7s var(--ease-soft),
+    visibility 0s linear;
+}
+.stack__card .review-card { height: 100%; }
+
+.stack__card[data-depth='0'] { z-index: 5; opacity: 1; }
+.stack__card[data-depth='1'] { z-index: 4; opacity: 0.85; filter: brightness(0.75); }
+.stack__card[data-depth='2'] { z-index: 3; opacity: 0.55; filter: brightness(0.6); }
+/* Deep cards are fully hidden, so the browser skips drawing them. */
+.stack__card[data-depth='3'] { z-index: 2; opacity: 0; visibility: hidden; }
+.stack__card[data-depth='4'] { z-index: 1; opacity: 0; visibility: hidden; }
+
+.stack:hover .stack__card[data-depth='0'] { transform: translate3d(0, -6px, 20px); }
+
+.stack__card.is-leaving {
+  z-index: 6;
+  opacity: 0;
+  visibility: visible; /* it is already last in the deck while flying out */
+  pointer-events: none;
+  transform:
+    translate3d(var(--fly-x), -14vh, 240px)
+    rotate(var(--fly-r))
+    rotateY(var(--fly-ry));
+  transition:
+    transform 0.9s cubic-bezier(0.45, 0, 0.2, 1),
+    opacity 0.55s 0.3s var(--ease-soft);
+}
+
+.stack__card.is-returning {
+  opacity: 0 !important;
+  transition: none;
+}
+
+@media (max-width: 960px) {
+  .stack-layout { grid-template-columns: 1fr; }
+  .stack { height: 460px; }
+}
+@media (max-width: 480px) {
+  .stack { height: 520px; }
+}
